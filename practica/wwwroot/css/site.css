@@ -1,0 +1,675 @@
+/* ==========================================
+   GESTIÓN DE USUARIOS - CEPLAN
+   Estilos personalizados
+   ========================================== */
+
+/* === Variables === */
+:root {
+    --ceplan-red: #B71C1C;
+    --ceplan-red-dark: #8B0000;
+    --ceplan-red-light: #D32F2F;
+    --ceplan-blue: #1565C0;
+    --ceplan-blue-hover: #0D47A1;
+    --ceplan-gray-bg: #f5f5f5;
+    --ceplan-gray-light: #e0e0e0;
+    --ceplan-gray-text: #757575;
+    --sidebar-width: 56px;
+    --header-height: 56px;
+    --footer-height: 40px;
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* === Global === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    font-size: 14px;
+    color: #333;
+    overflow-x: hidden;
+}
+
+/* ==========================================
+   PÁGINAS PÚBLICAS (Bienvenida, Login)
+   ========================================== */
+
+.body-public {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background: var(--ceplan-gray-bg);
+}
+
+.public-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    background:
+        linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(245,245,245,0.9) 50%, rgba(230,230,230,0.85) 100%);
+}
+
+.mountain-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 40%;
+    background:
+        linear-gradient(180deg, transparent 0%,  rgba(200,200,200,0.15) 100%);
+    clip-path: polygon(0% 60%, 15% 40%, 30% 55%, 50% 25%, 70% 50%, 85% 35%, 100% 55%, 100% 100%, 0% 100%);
+}
+
+/* === Bienvenida === */
+.welcome-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    padding: 2rem;
+}
+
+.welcome-card {
+    background: white;
+    border-radius: 16px;
+    padding: 3rem 2.5rem;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.04);
+    max-width: 420px;
+    width: 100%;
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.welcome-logo {
+    margin-bottom: 1.5rem;
+}
+
+.logo-icon {
+    display: inline-block;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.welcome-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 0.75rem;
+}
+
+.welcome-subtitle {
+    color: var(--ceplan-gray-text);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+.btn-welcome {
+    background: var(--ceplan-blue);
+    border: none;
+    border-radius: 8px;
+    padding: 12px 40px;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(21,101,192,0.3);
+}
+
+.btn-welcome:hover {
+    background: var(--ceplan-blue-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(21,101,192,0.4);
+}
+
+/* === Login === */
+.login-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    padding: 2rem;
+}
+
+.login-card {
+    background: white;
+    border-radius: 16px;
+    padding: 2.5rem 2rem;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.04);
+    max-width: 420px;
+    width: 100%;
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.login-avatar {
+    font-size: 4rem;
+    color: #b0bec5;
+    line-height: 1;
+}
+
+.form-label {
+    font-weight: 500;
+    font-size: 0.85rem;
+    color: #555;
+    margin-bottom: 0.35rem;
+}
+
+.form-control {
+    border-radius: 8px;
+    border: 1.5px solid #ddd;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: var(--ceplan-blue);
+    box-shadow: 0 0 0 3px rgba(21,101,192,0.12);
+}
+
+.input-group .btn-outline-secondary {
+    border-radius: 0 8px 8px 0;
+    border-color: #ddd;
+    color: #888;
+}
+
+.input-group .btn-outline-secondary:hover {
+    background: #f5f5f5;
+    color: #555;
+}
+
+.forgot-link {
+    font-size: 0.85rem;
+    color: var(--ceplan-blue);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.forgot-link:hover {
+    color: var(--ceplan-blue-hover);
+    text-decoration: underline;
+}
+
+.btn-login {
+    background: var(--ceplan-blue);
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(21,101,192,0.3);
+}
+
+.btn-login:hover {
+    background: var(--ceplan-blue-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(21,101,192,0.4);
+}
+
+.login-footer {
+    margin-top: 1.5rem;
+    text-align: center;
+    padding-top: 1rem;
+    border-top: 1px solid #eee;
+}
+
+.support-link {
+    font-size: 0.85rem;
+    color: var(--ceplan-gray-text);
+}
+
+.support-link a {
+    color: var(--ceplan-blue);
+    text-decoration: none;
+}
+
+.support-link a:hover {
+    text-decoration: underline;
+}
+
+/* Alertas personalizadas */
+.alert-custom {
+    border-radius: 8px;
+    font-size: 0.85rem;
+    padding: 12px 16px;
+    border: none;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.alert-danger.alert-custom {
+    background: #ffeaea;
+    color: #c62828;
+}
+
+.alert-info.alert-custom {
+    background: #e3f2fd;
+    color: #1565c0;
+}
+
+/* Login brand */
+.login-brand {
+    margin-top: 1.5rem;
+}
+
+.brand-logos {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+}
+
+.brand-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.brand-name {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--ceplan-red);
+}
+
+.brand-separator {
+    color: #ccc;
+}
+
+.brand-desc {
+    font-size: 0.85rem;
+    color: var(--ceplan-gray-text);
+}
+
+/* ==========================================
+   FOOTER PÚBLICO
+   ========================================== */
+
+.footer-public {
+    position: relative;
+    z-index: 1;
+    padding: 12px 0;
+    background: rgba(255,255,255,0.9);
+    border-top: 1px solid #eee;
+}
+
+.footer-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 0.8rem;
+}
+
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    color: var(--ceplan-red);
+}
+
+.footer-sep {
+    color: #ccc;
+}
+
+.footer-text {
+    color: var(--ceplan-gray-text);
+}
+
+/* ==========================================
+   APP LAYOUT (autenticado)
+   ========================================== */
+
+.body-app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--ceplan-gray-bg);
+}
+
+/* Header rojo institucional */
+.app-header {
+    background: linear-gradient(135deg, var(--ceplan-red) 0%, var(--ceplan-red-dark) 100%);
+    height: var(--header-height);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1030;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    padding: 0 1rem;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+}
+
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: white;
+}
+
+.brand-text {
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.header-icon {
+    color: rgba(255,255,255,0.85);
+    font-size: 1.2rem;
+    padding: 8px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.header-icon:hover {
+    color: white;
+    background: rgba(255,255,255,0.15);
+}
+
+.header-user .dropdown-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: white;
+    text-decoration: none;
+    padding: 4px 12px;
+    border-radius: 8px;
+    transition: background 0.2s;
+}
+
+.header-user .dropdown-toggle::after {
+    color: rgba(255,255,255,0.7);
+}
+
+.header-user .dropdown-toggle:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.user-avatar-small {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+}
+
+.user-name {
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* Sidebar */
+.app-wrapper {
+    display: flex;
+    margin-top: var(--header-height);
+    min-height: calc(100vh - var(--header-height) - var(--footer-height));
+}
+
+.app-sidebar {
+    width: var(--sidebar-width);
+    background: white;
+    border-right: 1px solid #e0e0e0;
+    position: fixed;
+    top: var(--header-height);
+    bottom: var(--footer-height);
+    z-index: 1020;
+    overflow-y: auto;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
+    gap: 4px;
+}
+
+.sidebar-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    color: #757575;
+    text-decoration: none;
+    font-size: 1.2rem;
+    transition: all 0.2s;
+}
+
+.sidebar-item:hover {
+    background: #f5f5f5;
+    color: var(--ceplan-red);
+}
+
+.sidebar-item.active {
+    background: #fce4ec;
+    color: var(--ceplan-red);
+}
+
+/* Main content */
+.app-content {
+    flex: 1;
+    margin-left: var(--sidebar-width);
+    padding: 1.5rem 2rem;
+}
+
+/* App Footer */
+.app-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: var(--footer-height);
+    background: white;
+    border-top: 1px solid #e0e0e0;
+    z-index: 1020;
+    display: flex;
+    align-items: center;
+}
+
+.footer-app-content {
+    padding: 0 1rem;
+    width: 100%;
+}
+
+.footer-brand-app {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--ceplan-red);
+}
+
+.footer-brand-app .footer-sep {
+    color: #ccc;
+}
+
+.footer-brand-app .footer-desc {
+    font-weight: 400;
+    color: var(--ceplan-gray-text);
+}
+
+/* ==========================================
+   PERFIL
+   ========================================== */
+
+.perfil-container {
+    max-width: 960px;
+    margin-bottom: 3rem;
+}
+
+.page-title {
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 1.5rem;
+}
+
+.profile-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    overflow: hidden;
+}
+
+.profile-header {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #eee;
+}
+
+.profile-avatar {
+    font-size: 5rem;
+    color: #b0bec5;
+    line-height: 1;
+}
+
+.profile-tabs .nav-link {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #666;
+    border: none;
+    padding: 12px 20px;
+    transition: all 0.2s;
+}
+
+.profile-tabs .nav-link:hover {
+    color: var(--ceplan-blue);
+    background: #f5f5f5;
+}
+
+.profile-tabs .nav-link.active {
+    color: var(--ceplan-blue);
+    border-bottom: 3px solid var(--ceplan-blue);
+    background: transparent;
+}
+
+.info-field label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--ceplan-gray-text);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-bottom: 4px;
+    display: block;
+}
+
+.info-field p {
+    font-size: 0.9rem;
+    color: #333;
+    margin-bottom: 0;
+    padding: 6px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+/* ==========================================
+   SESSION MODAL
+   ========================================== */
+
+.session-modal {
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.2);
+}
+
+.session-warning-icon {
+    font-size: 3.5rem;
+    color: #ff9800;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* ==========================================
+   ANIMACIONES
+   ========================================== */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 768px) {
+    .welcome-card {
+        padding: 2rem 1.5rem;
+    }
+
+    .login-card {
+        padding: 2rem 1.5rem;
+    }
+
+    .app-sidebar {
+        display: none;
+    }
+
+    .app-content {
+        margin-left: 0;
+        padding: 1rem;
+    }
+
+    .profile-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .profile-tabs .nav-link {
+        font-size: 0.75rem;
+        padding: 10px 12px;
+    }
+}

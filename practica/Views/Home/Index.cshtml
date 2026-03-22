@@ -1,0 +1,26 @@
+@{
+    ViewData["Title"] = "Bienvenido";
+}
+
+<div class="welcome-container">
+    <div class="welcome-card">
+        <div class="welcome-logo">
+            <div class="logo-icon">
+                <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="40" cy="40" r="38" stroke="#B71C1C" stroke-width="3" fill="none"/>
+                    <path d="M25 55 C25 35, 40 20, 55 35 C60 40, 55 50, 45 45 C40 42, 42 38, 45 35" stroke="#B71C1C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <circle cx="32" cy="42" r="3" fill="#B71C1C"/>
+                    <circle cx="50" cy="30" r="2.5" fill="#B71C1C"/>
+                </svg>
+            </div>
+        </div>
+        <h1 class="welcome-title">¡Bienvenido/a!</h1>
+        <p class="welcome-subtitle">
+            Su contraseña ha sido actualizada.<br />
+            Continúe iniciando sesión.
+        </p>
+        <a href="/Account/Login" class="btn btn-primary btn-welcome" id="btnIniciarSesion">
+            <i class="bi bi-box-arrow-in-right me-2"></i>Iniciar sesión
+        </a>
+    </div>
+</div>

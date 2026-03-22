@@ -1,0 +1,106 @@
+@model practica.Models.LoginViewModel
+@{
+    ViewData["Title"] = "Iniciar Sesión";
+}
+
+<div class="login-container">
+    <div class="login-card">
+        <div class="login-header">
+            <div class="login-avatar">
+                <i class="bi bi-person-circle"></i>
+            </div>
+        </div>
+
+        <form asp-action="Login" asp-controller="Account" method="post" id="loginForm" novalidate>
+            @Html.AntiForgeryToken()
+
+            @if (ViewBag.MensajeError != null)
+            {
+                <div class="alert alert-danger alert-custom" role="alert">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                    @ViewBag.MensajeError
+                </div>
+            }
+
+            @if (ViewBag.MensajeInfo != null)
+            {
+                <div class="alert alert-info alert-custom" role="alert">
+                    <i class="bi bi-info-circle-fill me-2"></i>
+                    @ViewBag.MensajeInfo
+                </div>
+            }
+
+            <div class="form-group mb-3">
+                <label asp-for="NombreUsuario" class="form-label">
+                    <i class="bi bi-person me-1"></i> Usuario
+                </label>
+                <input asp-for="NombreUsuario" class="form-control" id="inputUsuario"
+                       placeholder="Ingrese usuario" autocomplete="username" />
+                <span asp-validation-for="NombreUsuario" class="text-danger small"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Contrasena" class="form-label">
+                    <i class="bi bi-lock me-1"></i> Contraseña
+                </label>
+                <div class="input-group">
+                    <input asp-for="Contrasena" class="form-control" id="inputContrasena"
+                           placeholder="Ingrese contraseña" autocomplete="current-password" type="password" />
+                    <button class="btn btn-outline-secondary" type="button" id="togglePassword"
+                            onclick="togglePasswordVisibility()">
+                        <i class="bi bi-eye" id="eyeIcon"></i>
+                    </button>
+                </div>
+                <span asp-validation-for="Contrasena" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3 text-end">
+                <a href="#" class="forgot-link" id="linkOlvidoContrasena">¿Olvidó su contraseña?</a>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-login w-100" id="btnIngresar">
+                <i class="bi bi-box-arrow-in-right me-2"></i>Ingresar
+            </button>
+        </form>
+
+        <div class="login-footer">
+            <div class="support-link">
+                <i class="bi bi-headset me-1"></i>
+                <span>¿Necesita ayuda? </span>
+                <a href="#" id="linkSoporte">Contacte con el área de soporte</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="login-brand">
+        <div class="brand-logos">
+            <div class="brand-item">
+                <svg width="28" height="28" viewBox="0 0 80 80" fill="none">
+                    <circle cx="40" cy="40" r="38" stroke="#B71C1C" stroke-width="3" fill="none"/>
+                    <path d="M25 55 C25 35, 40 20, 55 35 C60 40, 55 50, 45 45" stroke="#B71C1C" stroke-width="2.5" fill="none"/>
+                </svg>
+                <span class="brand-name">CEPLAN</span>
+            </div>
+            <span class="brand-separator">|</span>
+            <span class="brand-desc">Gestión de Usuarios</span>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function togglePasswordVisibility() {
+            const input = document.getElementById('inputContrasena');
+            const icon = document.getElementById('eyeIcon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('bi-eye');
+                icon.classList.add('bi-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('bi-eye-slash');
+                icon.classList.add('bi-eye');
+            }
+        }
+    </script>
+}

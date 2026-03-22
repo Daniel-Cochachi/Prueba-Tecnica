@@ -1,0 +1,189 @@
+@model practica.Models.Usuario
+@{
+    ViewData["Title"] = "Perfil de Usuario";
+    Layout = "_LayoutApp";
+}
+
+<!-- Modal de expiración de sesión -->
+<div class="modal fade" id="sessionModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content session-modal">
+            <div class="modal-body text-center p-4">
+                <div class="session-warning-icon mb-3">
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+                </div>
+                <h5 class="fw-bold">Su sesión está a punto de expirar</h5>
+                <p class="text-muted">
+                    Por seguridad, su sesión expirará en <span id="countdown" class="fw-bold text-danger">60</span> segundos.
+                    Para continuar, seleccione "Extender sesión".
+                </p>
+                <button class="btn btn-warning btn-lg px-4" id="btnExtenderSesion" onclick="extenderSesion()">
+                    <i class="bi bi-arrow-clockwise me-2"></i>Extender sesión
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="perfil-container">
+    <nav aria-label="breadcrumb" class="mb-2">
+        <ol class="breadcrumb small">
+            <li class="breadcrumb-item"><a href="/"><i class="bi bi-house-door"></i> Inicio</a></li>
+            <li class="breadcrumb-item active">Perfil de usuario</li>
+        </ol>
+    </nav>
+
+    <h4 class="page-title">Perfil de usuario</h4>
+
+    <div class="card profile-card mb-4">
+        <div class="card-body">
+            <div class="profile-header d-flex align-items-center gap-4 mb-4">
+                <div class="profile-avatar">
+                    <i class="bi bi-person-circle"></i>
+                </div>
+                <div class="profile-info">
+                    <h4 class="mb-1 fw-bold">
+                        @Model.NombreCompleto
+                        <span class="badge bg-success ms-2">Activo</span>
+                    </h4>
+                    <p class="text-muted mb-0"><i class="bi bi-briefcase me-1"></i>@Model.Cargo</p>
+                    <p class="text-muted mb-0 small"><i class="bi bi-building me-1"></i>@Model.Dependencia</p>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <ul class="nav nav-tabs profile-tabs" id="perfilTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="info-tab" data-bs-toggle="tab"
+                            data-bs-target="#infoBasica" type="button" role="tab">
+                        <i class="bi bi-person-vcard me-1"></i>Información básica
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="resp-tab" data-bs-toggle="tab"
+                            data-bs-target="#responsabilidades" type="button" role="tab">
+                        <i class="bi bi-list-check me-1"></i>Responsabilidades
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="historial-tab" data-bs-toggle="tab"
+                            data-bs-target="#historial" type="button" role="tab">
+                        <i class="bi bi-clock-history me-1"></i>Historial de responsabilidades
+                    </button>
+                </li>
+            </ul>
+
+            <div class="tab-content p-4" id="perfilTabContent">
+                <!-- Información básica -->
+                <div class="tab-pane fade show active" id="infoBasica" role="tabpanel">
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="info-field">
+                                <label>Nombres</label>
+                                <p>@Model.Nombres</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="info-field">
+                                <label>Primer Apellido</label>
+                                <p>@Model.PrimerApellido</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="info-field">
+                                <label>Segundo Apellido</label>
+                                <p>@Model.SegundoApellido</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="info-field">
+                                <label>Tipo de Documento</label>
+                                <p>@Model.TipoDocumento</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="info-field">
+                                <label>N° de Documento</label>
+                                <p>@Model.NumeroDocumento</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="info-field">
+                                <label>Fecha de nacimiento</label>
+                                <p>@Model.FechaNacimiento?.ToString("dd / MM / yyyy")</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="info-field">
+                                <label>Nacionalidad</label>
+                                <p>🇵🇪 @Model.Nacionalidad</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="info-field">
+                                <label>Sexo</label>
+                                <p>@Model.Sexo</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="info-field">
+                                <label>Correo electrónico</label>
+                                <p>@Model.CorreoElectronico <a href="#" class="ms-1 text-primary"><i class="bi bi-pencil-square"></i></a></p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="info-field">
+                                <label>Teléfono móvil</label>
+                                <p>@Model.TelefonoPrincipal <a href="#" class="ms-1 text-primary"><i class="bi bi-pencil-square"></i></a></p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="info-field">
+                                <label>Teléfono secundario</label>
+                                <p>@(Model.TelefonoSecundario ?? "No registrado") <a href="#" class="ms-1 text-primary"><i class="bi bi-pencil-square"></i></a></p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="info-field">
+                                <label>Correo institucional</label>
+                                <p>@Model.CorreoInstitucional</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="info-field">
+                                <label>Tipo de Contratación</label>
+                                <p>@Model.TipoContratacion</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="info-field">
+                                <label>Fecha de creación</label>
+                                <p>@Model.FechaCreacion.ToString("dd / MM / yyyy")</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Responsabilidades -->
+                <div class="tab-pane fade" id="responsabilidades" role="tabpanel">
+                    <div class="empty-state text-center py-5">
+                        <i class="bi bi-clipboard-check display-4 text-muted"></i>
+                        <p class="text-muted mt-3">No hay responsabilidades asignadas actualmente.</p>
+                    </div>
+                </div>
+
+                <!-- Historial -->
+                <div class="tab-pane fade" id="historial" role="tabpanel">
+                    <div class="empty-state text-center py-5">
+                        <i class="bi bi-clock-history display-4 text-muted"></i>
+                        <p class="text-muted mt-3">No hay historial de responsabilidades disponible.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/session.js"></script>
+}
